@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad Claro | Reconexión IMEI WhatsApp</title>
+
+    <!-- Tipografía corporativa: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Paleta corporativa Claro / Universidad Claro -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        claro: {
+                            50: '#FEF2F2',
+                            100: '#FEE2E2',
+                            200: '#FECACA',
+                            500: '#EF3829',
+                            600: '#DA291C', // Rojo oficial Claro
+                            700: '#B81D13',
+                            800: '#991B1B',
+                            900: '#7F1D1D',
+                        },
+                        whatsapp: {
+                            50: '#F0FDF4',
+                            100: '#DCFCE7',
+                            500: '#22C55E',
+                            600: '#16A34A',
+                            darkBubble: '#0B3B31',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)',
+                        'card-hover': '0 10px 24px -8px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Scrollbar sutil y moderno */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+        /* Ocultar scrollbar horizontal en barra de pestañas manteniendo el scroll táctil */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-toast { animation: fadeSlideUp 0.2s ease-out forwards; }
+    </style>
+</head>
+<body class="font-sans bg-[#F8FAFC] text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-claro-600 selection:text-white min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA SUPERIOR UNIFICADA (FIXED / STICKY, LIGERA Y SIN SIDEBAR)       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <!-- Franja superior corporativa Claro -->
+        <div class="h-1 w-full bg-gradient-to-r from-claro-700 via-claro-600 to-claro-500"></div>
+
+        <!-- FILA 1: Marca + Datos del Caso en Vivo + Acciones Rápidas -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+            <!-- Identidad compacta Universidad Claro -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-claro-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <circle cx="15" cy="21" r="10" fill="white"/>
+                        <path d="M18.6 17.5C17.8 16.7 16.7 16.3 15.3 16.3C12.8 16.3 11 18.2 11 20.9C11 23.6 12.8 25.5 15.3 25.5C16.7 25.5 17.8 25 18.7 24.1" stroke="#DA291C" stroke-width="2.7" stroke-linecap="round"/>
+                        <path d="M23 11L27 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M26.5 15L32 13.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M19 8.5L20 3.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-claro-600 dark:text-claro-400">Universidad Claro</span>
+                    </div>
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Reconexión IMEI
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Panel Compacto de Variables del Caso (XXXX, XXX, Robo/Pérdida) -->
+            <div class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 lg:max-w-2xl flex flex-wrap sm:flex-nowrap items-center gap-2 bg-slate-100/80 dark:bg-slate-800/70 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/70">
+                <!-- Input Asesor (XXXX) -->
+                <div class="relative flex-1 min-w-[130px]">
+                    <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-claro-600 dark:text-claro-400 pointer-events-none select-none">
+                        Asesor
+                    </span>
+                    <input type="text"
+                           id="agent-input"
+                           placeholder="Tu nombre (XXXX)"
+                           autocomplete="name"
+                           oninput="handleVariableChange()"
+                           class="w-full pl-[52px] pr-6 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-claro-600/25 focus:border-claro-600 transition">
+                    <button id="clear-agent-btn"
+                            onclick="clearSingleVariable('agentName')"
+                            title="Limpiar nombre del asesor"
+                            class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Input Cliente (XXX / [Nombre]) -->
+                <div class="relative flex-1 min-w-[130px]">
+                    <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-sky-600 dark:text-sky-400 pointer-events-none select-none">
+                        Cliente
+                    </span>
+                    <input type="text"
+                           id="client-input"
+                           placeholder="Nombre (XXX)"
+                           oninput="handleVariableChange()"
+                           class="w-full pl-[54px] pr-6 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-600/25 focus:border-sky-600 transition">
+                    <button id="clear-client-btn"
+                            onclick="clearSingleVariable('clientName')"
+                            title="Limpiar nombre del cliente"
+                            class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Selector Causal (*) : Robo / Pérdida (Toggle inteligente) -->
+                <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-700 shrink-0" title="Reemplaza (*) en las plantillas de validación">
+                    <button type="button"
+                            id="reason-btn-Robo"
+                            onclick="toggleReportReason('Robo')"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">
+                        Robo
+                    </button>
+                    <button type="button"
+                            id="reason-btn-Pérdida"
+                            onclick="toggleReportReason('Pérdida')"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">
+                        Pérdida
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botones de Acción Rápida -->
+            <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
+                <button onclick="resetClientSession()"
+                        title="Limpia el cliente, motivo y marcas de envío para atender un nuevo caso"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-claro-50 dark:bg-slate-800 dark:hover:bg-claro-950/50 text-slate-700 hover:text-claro-600 dark:text-slate-200 dark:hover:text-claro-400 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+                    </svg>
+                    <span class="hidden sm:inline">Nuevo cliente</span>
+                    <span id="sent-counter-pill" class="hidden px-1.5 py-0.2 rounded-md bg-whatsapp-500 text-white text-[10px] font-extrabold">0</span>
+                </button>
+
+                <button onclick="openGuideModal()"
+                        title="Guía rápida de tiempos y requisitos"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold transition">
+                    <svg class="w-4 h-4 text-claro-600 dark:text-claro-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                    </svg>
+                    <span class="hidden sm:inline">Guía</span>
+                </button>
+
+                <button onclick="toggleTheme()"
+                        id="theme-toggle-btn"
+                        aria-label="Cambiar tema claro u oscuro"
+                        title="Cambiar tema"
+                        class="p-2 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">
+                    <span id="theme-icon" class="text-sm leading-none block">🌙</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- FILA 2: Pestañas de Fase + Buscador + Filtro SÍ / NO / Fijadas -->
+        <div class="border-t border-slate-100 dark:border-slate-800/90 bg-slate-50/70 dark:bg-slate-900/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+
+                <!-- Pestañas de Fases (Scrollable en móvil) -->
+                <nav id="phase-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" aria-label="Fases del proceso">
+                    <!-- Renderizado dinámicamente -->
+                </nav>
+
+                <!-- Buscador + Filtro de Escenario -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- Buscador rápido -->
+                    <div class="relative flex-1 md:w-56">
+                        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
+                        <input type="text"
+                               id="search-input"
+                               placeholder="Buscar... (/)"
+                               oninput="handleSearch()"
+                               class="w-full pl-8 pr-7 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-claro-600/20 focus:border-claro-600 transition">
+                        <button id="clear-search-btn"
+                                onclick="clearSearch()"
+                                aria-label="Limpiar búsqueda"
+                                class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Filtro compacto SÍ / NO / ★ -->
+                    <div class="flex items-center bg-white dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
+                        <button onclick="setBranchFilter('ALL')" id="branch-btn-ALL" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">
+                            Todos
+                        </button>
+                        <button onclick="setBranchFilter('SI')" id="branch-btn-SI" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">
+                            SÍ
+                        </button>
+                        <button onclick="setBranchFilter('NO')" id="branch-btn-NO" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">
+                            NO
+                        </button>
+                    </div>
+
+                    <button onclick="toggleOnlyFavorites()"
+                            id="fav-filter-btn"
+                            title="Mostrar solo plantillas fijadas"
+                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">
+                        <span>★</span>
+                        <span id="fav-count-pill" class="text-[11px]">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ÁREA PRINCIPAL DE PLANTILLAS (LIMPIA Y AMPLIA)                        -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 pb-16">
+        <div id="templates-container" class="space-y-8">
+            <!-- Renderizado dinámicamente -->
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: GUÍA OPERATIVA Y TIEMPOS OFICIALES                             -->
+    <!-- ===================================================================== -->
+    <div id="guide-modal"
+         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
+         onclick="if(event.target === this) closeGuideModal()">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-toast">
+            <div class="px-6 py-4 bg-claro-600 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-white/80">Universidad Claro · Directos</span>
+                    <h2 class="text-base font-extrabold">Guía Rápida — Reconexión IMEI</h2>
+                </div>
+                <button onclick="closeGuideModal()"
+                        aria-label="Cerrar guía"
+                        class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
+                <!-- Indicadores clave -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3 rounded-2xl bg-claro-50 dark:bg-claro-950/40 border border-claro-200/70 dark:border-claro-800/60 text-center">
+                        <span class="block text-lg font-extrabold text-claro-600 dark:text-claro-400 font-mono">*#06#</span>
+                        <span class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 block">IMEI directo del equipo (no caja/factura)</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60 text-center">
+                        <span class="block text-lg font-extrabold text-amber-600 dark:text-amber-400">3 min</span>
+                        <span class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 block">Vigencia enlace biometría facial</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 text-center">
+                        <span class="block text-lg font-extrabold text-emerald-600 dark:text-emerald-400">25 min</span>
+                        <span class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 block">Apagar equipo tras liberación</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-800/60 text-center">
+                        <span class="block text-lg font-extrabold text-sky-600 dark:text-sky-400">24h / 72h</span>
+                        <span class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 block">24h bloqueo · 24-72h escalado</span>
+                    </div>
+                </div>
+
+                <!-- Requisitos Natural vs Jurídica -->
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider mb-2">Persona Natural</h3>
+                        <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                            <li>• Número de línea asociado al equipo.</li>
+                            <li>• Nombre completo del titular.</li>
+                            <li>• Número de documento (cédula en físico).</li>
+                            <li>• Marca y modelo del equipo.</li>
+                            <li>• IMEI (<strong class="font-mono">*#06#</strong>) y Clave para liberar.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider mb-2">Persona Jurídica</h3>
+                        <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                            <li>• Número de línea asociado al equipo.</li>
+                            <li>• Razón Social completa y NIT.</li>
+                            <li>• Nombre de quien se comunica y Documento.</li>
+                            <li>• Marca y modelo del equipo.</li>
+                            <li>• IMEI (<strong class="font-mono">*#06#</strong>) y Clave para liberar.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Regla SIM Reportada -->
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider mb-1">Equipo + SIM Reportados</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Si el cliente <strong>NO recuperó la SIM</strong>, el sistema reconectará ambos servicios automáticamente. Solicita autorización expresa para continuar e indícale acercarse a una <strong>Tienda Claro</strong> con su documento para reposición de SIM y evitar uso por terceros.
+                    </p>
+                </div>
+            </div>
+
+            <div class="px-6 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end bg-slate-50 dark:bg-slate-900">
+                <button onclick="closeGuideModal()"
+                        class="px-5 py-2 rounded-xl bg-claro-600 hover:bg-claro-700 text-white font-bold text-xs transition">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICACIONES TOAST (SIN ALERT NI CONFIRM)                           -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DE APLICACIÓN                                                  -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * =====================================================================
+         * 1. BASE DE DATOS OFICIAL DE PLANTILLAS (100% FIEL AL EXCEL APROBADO)
+         * Incluye la plantilla unificada de "Sin Equipo a la Mano" en 1 solo bloque.
+         * =====================================================================
+         */
+        const OFFICIAL_TEMPLATES = [
+            // --- 1. BIENVENIDA ---
+            {
+                id: 1,
+                step: "01",
+                phase: "Bienvenida",
+                branch: "NEUTRAL",
+                branchLabel: "Inicio",
+                title: "Saludo de Bienvenida",
+                text: "👋 ¡Hola! Bienvenido(a) a Reconexión IMEI Claro.\nEstamos para ayudarte mi nombre es XXXX. Indícanos tu solicitud y con gusto te brindaremos atención.\n📱 ☑️",
+                hint: "Reemplaza XXXX con tu nombre."
+            },
+
+            // --- 2. VERIFICACIÓN INICIAL ---
+            {
+                id: 2,
+                step: "02",
+                phase: "Verificación Inicial",
+                branch: "NEUTRAL",
+                branchLabel: "Filtro Obligatorio",
+                title: "Equipo a la mano, Clave y Cédula",
+                text: "Antes de continuar, necesito hacerte una pregunta:\n\n¿Tienes el equipo a la mano, cuentas con la clave para Liberar y cedula en fisico?\n\nEsto nos permitirá realizar el proceso de reconexión de manera adecuada. ☑️",
+                hint: "Enviar antes de solicitar datos del titular."
+            },
+            {
+                id: 3,
+                step: "03",
+                phase: "Verificación Inicial",
+                branch: "SI",
+                branchLabel: "SÍ · Persona Natural",
+                title: "Solicitud de Datos — Persona Natural",
+                text: "Perfecto, para brindarte una mejor atención requiero la siguiente información:\nPersona Natural\n• Número de línea asociado al equipo reportado.\n• Nombre completo del titular de la línea.\n• Número de documento de identidad.\n• Marca y modelo del equipo.\n• IMEI a reconectar. (Puedes consultarlo marcando *#06#). Y Clave.",
+                hint: "Usar si tiene equipo/clave/cédula y es Persona Natural."
+            },
+            {
+                id: 4,
+                step: "04",
+                phase: "Verificación Inicial",
+                branch: "NEUTRAL",
+                branchLabel: "Tipo de Persona",
+                title: "Consulta Natural o Jurídica",
+                text: "¿El reporte se realizo como personal Natural o Jurídica?",
+                hint: "Solo si aún no se identifica si es Natural o Jurídica."
+            },
+            {
+                id: 5,
+                step: "05",
+                phase: "Verificación Inicial",
+                branch: "SI",
+                branchLabel: "SÍ · Persona Jurídica",
+                title: "Solicitud de Datos — Persona Jurídica",
+                text: "☑️ Perfecto, para brindarte una mejor atención requiero la siguiente información:\nPersona Jurídica\n• Número de línea asociado al equipo reportado.\n• Razón Social completo de la línea.\n• NIT.\nNombre de quien se comunica:\nDocumento:\n• Marca y modelo del equipo.\n• IMEI a reconectar. (Puedes consultarlo marcando *#06#). Y Clave.",
+                hint: "Usar si tiene equipo/clave y es Persona Jurídica."
+            },
+            {
+                id: 6,
+                step: "06",
+                phase: "Verificación Inicial",
+                branch: "NO",
+                branchLabel: "NO · Sin Equipo",
+                title: "Sin Equipo a la Mano (IMEI *#06#)",
+                text: "📱 *Entiendo. Para realizar la validación de la reconexión es indispensable contar con el IMEI obtenido directamente desde el equipo reportado, marcando #06#.\n\nPor favor, cuando tengas el equipo a la mano, marca *#06# y compártenos el número IMEI que aparece en pantalla. ☑️\n\n⚠️ Ten presente que la información tomada de la caja, factura o accesorios del equipo no es válida para este proceso; el IMEI debe ser consultado directamente en el dispositivo reportado.\n\n🤝 ¿Podemos contar con esta información en este momento para continuar con la gestión o prefieres comunicarte con nosotros en otra oportunidad cuando tengas acceso al equipo? 📱 ☑️",
+                hint: "Plantilla única cuando el cliente NO tiene el equipo físico a la mano."
+            },
+
+            // --- 3. VALIDACIÓN DE IDENTIDAD ---
+            {
+                id: 7,
+                step: "07",
+                phase: "Validación de Identidad",
+                branch: "SI",
+                branchLabel: "SÍ · Coinciden",
+                title: "Datos Coinciden con el Reporte",
+                text: "☑️ Muchas gracias. Tras realizar la validación, evidenciamos que el equipo se encuentra reportado por (*) y que la información suministrada coincide con los datos registrados en el reporte.",
+                hint: "Usa el selector Robo / Pérdida arriba para llenar (*)."
+            },
+            {
+                id: 8,
+                step: "08",
+                phase: "Validación de Identidad",
+                branch: "NO",
+                branchLabel: "NO · No Coinciden",
+                title: "Datos No Coinciden (No Autorizado)",
+                text: "☑️ Muchas gracias. Tras realizar la validación, evidenciamos que el equipo se encuentra reportado por (*) pero al validar la información suministrada no coincide con los datos registrados en el reporte. Usted no esta autorizado para la Liberación por favor indicarle al Titular para que se comunique con nosotros.",
+                hint: "Aplicar si los datos no coinciden o no es el titular."
+            },
+            {
+                id: 9,
+                step: "09",
+                phase: "Validación de Identidad",
+                branch: "SI",
+                branchLabel: "SÍ · Recuperó SIM",
+                title: "SIM Reportada — SÍ la Recuperó",
+                text: "Perfecto, continuaremos con el proceso de Reconexión IMEI.",
+                hint: "Equipo y SIM reportados, y el cliente sí tiene la SIM."
+            },
+            {
+                id: 10,
+                step: "10",
+                phase: "Validación de Identidad",
+                branch: "NO",
+                branchLabel: "NO · Sin SIM (1/2)",
+                title: "SIM Reportada — NO la Recuperó (Automática)",
+                text: "Le informo que, al encontrarse reportados tanto el equipo como la SIM, el sistema realizará la reconexión de ambos servicios de manera automática.",
+                hint: "Primer mensaje cuando el cliente NO recuperó la SIM."
+            },
+            {
+                id: 11,
+                step: "11",
+                phase: "Validación de Identidad",
+                branch: "NO",
+                branchLabel: "NO · Sin SIM (2/2)",
+                title: "SIM Reportada — Reposición y Autorización",
+                text: "Si usted autoriza continuar, podemos realizar la gestión; sin embargo, es importante que se dirija lo antes posible a una Tienda Claro con su documento de identidad para solicitar la reposición de la SIM.\n🔒 Esto permitirá evitar que la SIM extraviada sea utilizada por terceros sin su consentimiento. ¿Autoriza continuar con el proceso? ☑️",
+                hint: "Requiere autorización explícita antes de continuar."
+            },
+            {
+                id: 12,
+                step: "12",
+                phase: "Validación de Identidad",
+                branch: "NEUTRAL",
+                branchLabel: "Inicio Validación",
+                title: "Inicio Validación de Identidad",
+                text: "Para iniciar el proceso de Reconexión IMEI de tu equipo recuperado, vamos a realizar una validación de identidad.",
+                hint: "Mensaje previo al envío de OTP o biometría."
+            },
+            {
+                id: 13,
+                step: "13",
+                phase: "Validación de Identidad",
+                branch: "SI",
+                branchLabel: "Opción OTP",
+                title: "Envío Código de Verificación",
+                text: "🔐 ¿A cuál de los siguientes números o correos electrónicos deseas que enviemos el código de verificación? Por favor, indícanos la opción que prefieres para continuar con la validación de identidad.",
+                hint: "Cuando aplica código OTP a línea o correo."
+            },
+            {
+                id: 14,
+                step: "14",
+                phase: "Validación de Identidad",
+                branch: "SI",
+                branchLabel: "Biometría · 3 min",
+                title: "Enlace Validación Biométrica Facial",
+                text: "📲 Recibirás un enlace en la línea desde la cual te estás comunicando para realizar la validación biométrica facial.\n⏳ Una vez ingreses al enlace, tendrás 3 minutos para completar y validar el proceso. Cuando finalices, por favor infórmanos para continuar con la gestión de reconexión de tu equipo. ☑️",
+                hint: "Vigencia del enlace: 3 minutos."
+            },
+            {
+                id: 15,
+                step: "15",
+                phase: "Validación de Identidad",
+                branch: "SI",
+                branchLabel: "SÍ · Liberado (25 min)",
+                title: "Validación Exitosa — Equipo Liberado",
+                text: "Tu validación fue exitosa y el proceso de Reconexión IMEI se realizó correctamente.\n📱 Tu equipo ha quedado liberado de manera exitosa. Por favor, apágalo y espera aproximadamente 25 minutos antes de volver a encenderlo para su uso normal.\n¡Gracias por comunicarte con Claro! 😊",
+                hint: "Indicar apagar el equipo por 25 minutos."
+            },
+            {
+                id: 16,
+                step: "16",
+                phase: "Validación de Identidad",
+                branch: "NO",
+                branchLabel: "NO · Reintento",
+                title: "Validación No Exitosa — Nuevo Intento",
+                text: "La validación no fue exitosa.\n🔐 Vamos a realizar un nuevo intento de validación para continuar con el proceso. Por favor, sigue las instrucciones que te enviaremos a continuación.",
+                hint: "Cuando aún quedan intentos disponibles hoy."
+            },
+            {
+                id: 17,
+                step: "17",
+                phase: "Validación de Identidad",
+                branch: "NO",
+                branchLabel: "NO · Bloqueo 24h",
+                title: "Validación No Exitosa — Intentos Agotados",
+                text: "La validación no fue exitosa y hemos agotado los intentos permitidos para el día de hoy.\n📅 Te invitamos a comunicarte nuevamente dentro de 24 horas para realizar un nuevo proceso de validación y continuar con tu solicitud.\nGracias por tu comprensión. 😊 📱",
+                hint: "Bloqueo diario: reintentar dentro de 24 horas."
+            },
+
+            // --- 4. OTROS ---
+            {
+                id: 18,
+                step: "18",
+                phase: "Otros",
+                branch: "NO",
+                branchLabel: "Derivación",
+                title: "Transferencia Errada",
+                text: "Su solicitud no corresponde a Reconexión IMEI, por lo que será transferida al área encargada para recibir la atención adecuada. ☑️ 📱",
+                hint: "Solicitudes ajenas a Reconexión IMEI."
+            },
+            {
+                id: 19,
+                step: "19",
+                phase: "Otros",
+                branch: "NEUTRAL",
+                branchLabel: "Espera / Retomo",
+                title: "Dejo y Retomo Cliente",
+                text: "Permítame un momento en línea, estamos haciendo las validaciones correspondientes para proceder con la Reconexión.\n\nAgradezco tu tiempo en la línea...",
+                hint: "Toca una frase para copiarla por separado.",
+                quickPhrases: [
+                    "Permítame un momento en línea, estamos haciendo las validaciones correspondientes para proceder con la Reconexión.",
+                    "Agradezco tu tiempo en la línea..."
+                ]
+            },
+            {
+                id: 20,
+                step: "20",
+                phase: "Otros",
+                branch: "NO",
+                branchLabel: "Escalamiento 24-72h",
+                title: "Gestión de Escalamiento",
+                text: "Agradezco tu tiempo en la línea, estamos Generando el escalamiento al área, ya que tu reporte presenta error, y esto nos impide continuar con el proceso.\n\nGracias por tu tiempo el caso ha sido escalado y en un periodo de 24 a 72 se te contactara para continuar con el proceso.",
+                hint: "Toca una frase para copiar inicio o cierre del escalado.",
+                quickPhrases: [
+                    "Agradezco tu tiempo en la línea, estamos Generando el escalamiento al área, ya que tu reporte presenta error, y esto nos impide continuar con el proceso.",
+                    "Gracias por tu tiempo el caso ha sido escalado y en un periodo de 24 a 72 se te contactara para continuar con el proceso."
+                ]
+            },
+            {
+                id: 21,
+                step: "21",
+                phase: "Otros",
+                branch: "NO",
+                branchLabel: "Incidencia",
+                title: "Falla Herramienta / Actualización",
+                text: "Sr(a) XXX, el sistema esta generando una actualización que nos impide continuar con el proceso, agradecemos comunicar nuevamente por nuestro canal de whatsapp para continuar con tu solicitud.",
+                hint: "Reemplaza XXX con el nombre del cliente."
+            },
+            {
+                id: 22,
+                step: "22",
+                phase: "Otros",
+                branch: "NEUTRAL",
+                branchLabel: "Confirmación",
+                title: "Confirma Entendimiento",
+                text: "¿La información fue clara?",
+                hint: "Validar comprensión antes de despedir."
+            },
+            {
+                id: 23,
+                step: "23",
+                phase: "Otros",
+                branch: "SI",
+                branchLabel: "Cierre",
+                title: "Despedida Oficial",
+                text: "Señor(a) XXX agradezco su comunicación, No olvide descargar APP Mi Claro.",
+                hint: "Reemplaza XXX con el nombre del cliente."
+            },
+            {
+                id: 24,
+                step: "24",
+                phase: "Otros",
+                branch: "NEUTRAL",
+                branchLabel: "Empatía",
+                title: "Acompañar Emociones del Cliente",
+                text: "Entiendo tu situación, frustración.\nMe voy a encargar de...\nDisculpen las molestias.",
+                hint: "Toca cualquier frase para copiarla directo.",
+                quickPhrases: [
+                    "Entiendo tu situación, frustración",
+                    "Me voy a encargar de...",
+                    "Disculpen las molestias"
+                ]
+            },
+            {
+                id: 25,
+                step: "25",
+                phase: "Otros",
+                branch: "NEUTRAL",
+                branchLabel: "Disposición",
+                title: "Expresa Disposición de Solución",
+                text: "Permítame revisar cómo podemos resolver.\nEntiendo el inconveniente/la situación, vamos a revisar como lo resolvemos.\nLo que voy a hacer es...\nLe voy a ayudar con...",
+                hint: "Toca cualquier frase para copiarla directo.",
+                quickPhrases: [
+                    "Permítame revisar cómo podemos resolver",
+                    "Entiendo el inconveniente/la situación, vamos a revisar como lo resolvemos",
+                    "Lo que voy a hacer es",
+                    "Le voy a ayudar con"
+                ]
+            }
+        ];
+
+        const PHASES = [
+            { id: "Todas", label: "Todas" },
+            { id: "Bienvenida", label: "1. Bienvenida" },
+            { id: "Verificación Inicial", label: "2. Verificación Inicial" },
+            { id: "Validación de Identidad", label: "3. Validación de Identidad" },
+            { id: "Otros", label: "4. Otros" }
+        ];
+
+        /**
+         * =====================================================================
+         * 2. ESTADO Y PERSISTENCIA
+         * =====================================================================
+         */
+        const STORAGE_KEYS = {
+            agentName: 'uclaro_imei_v3_agent',
+            theme: 'uclaro_imei_v3_theme',
+            favorites: 'uclaro_imei_v3_favs'
+        };
+
+        const state = {
+            activePhase: "Todas",
+            branchFilter: "ALL", // 'ALL' | 'SI' | 'NO'
+            searchTerm: "",
+            agentName: "",
+            clientName: "",
+            reportReason: "", // '' | 'Robo' | 'Pérdida'
+            onlyFavorites: false,
+            favorites: [],
+            sentInCurrentChat: new Set(),
+            isDarkMode: false
+        };
+
+        function safeGet(key, fallback = null) {
+            try {
+                const v = localStorage.getItem(key);
+                return v !== null ? v : fallback;
+            } catch { return fallback; }
+        }
+
+        function safeSet(key, val) {
+            try { localStorage.setItem(key, val); } catch { /* noop */ }
+        }
+
+        /**
+         * =====================================================================
+         * 3. INICIALIZACIÓN
+         * =====================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            state.agentName = safeGet(STORAGE_KEYS.agentName, "");
+            const savedTheme = safeGet(STORAGE_KEYS.theme, null);
+            state.isDarkMode = savedTheme
+                ? savedTheme === 'dark'
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+            try {
+                const favs = JSON.parse(safeGet(STORAGE_KEYS.favorites, '[]'));
+                if (Array.isArray(favs)) state.favorites = favs;
+            } catch { state.favorites = []; }
+
+            applyTheme(state.isDarkMode, false);
+            syncVariableInputsUI();
+            updateReasonButtonsUI();
+            updateFilterButtonsUI();
+            renderPhaseTabs();
+            renderTemplates();
+            setupKeyboardShortcuts();
+        });
+
+        /**
+         * =====================================================================
+         * 4. VARIABLES DINÁMICAS (XXXX, XXX, (*))
+         * =====================================================================
+         */
+        function handleVariableChange() {
+            state.agentName = document.getElementById('agent-input').value;
+            state.clientName = document.getElementById('client-input').value;
+            safeSet(STORAGE_KEYS.agentName, state.agentName);
+            syncVariableInputsUI();
+            renderTemplates();
+        }
+
+        function clearSingleVariable(field) {
+            state[field] = "";
+            if (field === 'agentName') safeSet(STORAGE_KEYS.agentName, "");
+            syncVariableInputsUI();
+            renderTemplates();
+        }
+
+        function toggleReportReason(reason) {
+            state.reportReason = state.reportReason === reason ? "" : reason;
+            updateReasonButtonsUI();
+            renderTemplates();
+        }
+
+        function syncVariableInputsUI() {
+            const agentEl = document.getElementById('agent-input');
+            const clientEl = document.getElementById('client-input');
+            if (agentEl.value !== state.agentName) agentEl.value = state.agentName;
+            if (clientEl.value !== state.clientName) clientEl.value = state.clientName;
+
+            document.getElementById('clear-agent-btn').classList.toggle('hidden', state.agentName.trim() === '');
+            document.getElementById('clear-client-btn').classList.toggle('hidden', state.clientName.trim() === '');
+        }
+
+        function updateReasonButtonsUI() {
+            const configs = [
+                { id: 'Robo', active: 'bg-claro-600 text-white shadow-xs' },
+                { id: 'Pérdida', active: 'bg-amber-500 text-white shadow-xs' }
+            ];
+            const inactive = 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+
+            configs.forEach(cfg => {
+                const btn = document.getElementById(`reason-btn-${cfg.id}`);
+                if (!btn) return;
+                btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                    state.reportReason === cfg.id ? cfg.active : inactive
+                }`;
+            });
+        }
+
+        function focusInputById(inputId) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            el.focus();
+            el.select();
+        }
+
+        function resolvePlainText(rawText) {
+            let text = rawText;
+            const agent = state.agentName.trim();
+            const client = state.clientName.trim();
+            const reason = state.reportReason.trim();
+
+            if (agent) text = text.replace(/\bXXXX\b/g, agent);
+            if (client) {
+                text = text.replace(/\[Nombre del Cliente\]/g, client);
+                text = text.replace(/\bXXX\b/g, client);
+            }
+            if (reason) text = text.replace(/\(\*\)/g, reason);
+
+            return text;
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatPreviewHtml(rawText) {
+            let safe = escapeHtml(rawText);
+            const agent = state.agentName.trim();
+            const client = state.clientName.trim();
+            const reason = state.reportReason.trim();
+
+            // Variable XXXX (Asesor)
+            if (agent) {
+                safe = safe.replace(
+                    /\bXXXX\b/g,
+                    `<span class="px-1.5 py-0.5 rounded-md bg-claro-600/15 dark:bg-claro-500/25 text-claro-700 dark:text-claro-200 font-bold">${escapeHtml(agent)}</span>`
+                );
+            } else {
+                safe = safe.replace(
+                    /\bXXXX\b/g,
+                    `<button type="button" onclick="focusInputById('agent-input')" title="Escribir tu nombre" class="px-1.5 py-0.5 rounded-md bg-claro-100 dark:bg-claro-900/50 text-claro-700 dark:text-claro-300 font-mono font-bold hover:underline">XXXX</button>`
+                );
+            }
+
+            // Variable XXX / [Nombre del Cliente]
+            if (client) {
+                const badge = `<span class="px-1.5 py-0.5 rounded-md bg-sky-600/15 dark:bg-sky-500/25 text-sky-800 dark:text-sky-200 font-bold">${escapeHtml(client)}</span>`;
+                safe = safe.replace(/\[Nombre del Cliente\]/g, badge).replace(/\bXXX\b/g, badge);
+            } else {
+                const btn = (lbl) => `<button type="button" onclick="focusInputById('client-input')" title="Escribir nombre del cliente" class="px-1.5 py-0.5 rounded-md bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-mono font-bold hover:underline">${lbl}</button>`;
+                safe = safe.replace(/\[Nombre del Cliente\]/g, btn('[Nombre del Cliente]')).replace(/\bXXX\b/g, btn('XXX'));
+            }
+
+            // Variable (*) Motivo del reporte
+            if (reason) {
+                safe = safe.replace(
+                    /\(\*\)/g,
+                    `<span class="px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-800 dark:text-amber-200 font-bold">${escapeHtml(reason)}</span>`
+                );
+            } else {
+                safe = safe.replace(
+                    /\(\*\)/g,
+                    `<span title="Selecciona Robo o Pérdida en la barra superior" class="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-mono font-bold">(*)</span>`
+                );
+            }
+
+            // Códigos *#06# y #06#
+            safe = safe.replace(
+                /(\*?#06#)/g,
+                '<span class="font-mono font-bold text-claro-700 dark:text-claro-300">$1</span>'
+            );
+
+            return safe;
+        }
+
+        /**
+         * =====================================================================
+         * 5. NAVEGACIÓN POR FASES, FILTROS Y RENDER DE TARJETAS
+         * =====================================================================
+         */
+        function renderPhaseTabs() {
+            const nav = document.getElementById('phase-tabs');
+            nav.innerHTML = PHASES.map(p => {
+                const count = p.id === "Todas"
+                    ? OFFICIAL_TEMPLATES.length
+                    : OFFICIAL_TEMPLATES.filter(t => t.phase === p.id).length;
+                const active = state.activePhase === p.id;
+                return `
+                    <button onclick="setPhase('${p.id}')"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition shrink-0 ${
+                                active
+                                    ? 'bg-claro-600 text-white shadow-xs'
+                                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                            }">
+                        <span>${p.label}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${
+                            active
+                                ? 'bg-white/20 text-white'
+                                : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setPhase(phaseId) {
+            state.activePhase = phaseId;
+            renderPhaseTabs();
+            renderTemplates();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setBranchFilter(branch) {
+            state.branchFilter = branch;
+            updateFilterButtonsUI();
+            renderTemplates();
+        }
+
+        function toggleOnlyFavorites() {
+            state.onlyFavorites = !state.onlyFavorites;
+            updateFilterButtonsUI();
+            renderTemplates();
+        }
+
+        function updateFilterButtonsUI() {
+            const map = [
+                { id: 'ALL', active: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900' },
+                { id: 'SI', active: 'bg-emerald-600 text-white' },
+                { id: 'NO', active: 'bg-orange-500 text-white' }
+            ];
+            const inactive = 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700';
+
+            map.forEach(item => {
+                const btn = document.getElementById(`branch-btn-${item.id}`);
+                if (!btn) return;
+                btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                    state.branchFilter === item.id ? item.active : inactive
+                }`;
+            });
+
+            const favBtn = document.getElementById('fav-filter-btn');
+            favBtn.className = state.onlyFavorites
+                ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition shrink-0 bg-amber-500 text-white border-amber-500'
+                : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition shrink-0 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400';
+        }
+
+        function getFilteredTemplates() {
+            const q = state.searchTerm.trim().toLowerCase();
+            return OFFICIAL_TEMPLATES.filter(t => {
+                const matchPhase = state.activePhase === "Todas" || t.phase === state.activePhase;
+                const matchBranch = state.branchFilter === "ALL" || t.branch === state.branchFilter;
+                const matchFav = !state.onlyFavorites || state.favorites.includes(t.id);
+                const matchSearch = !q
+                    || t.title.toLowerCase().includes(q)
+                    || t.text.toLowerCase().includes(q)
+                    || t.phase.toLowerCase().includes(q)
+                    || t.branchLabel.toLowerCase().includes(q)
+                    || t.step.includes(q);
+                return matchPhase && matchBranch && matchFav && matchSearch;
+            });
+        }
+
+        function renderTemplates() {
+            const container = document.getElementById('templates-container');
+            const filtered = getFilteredTemplates();
+
+            document.getElementById('fav-count-pill').textContent = state.favorites.length;
+            updateSentCounterUI();
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-10 text-center max-w-md mx-auto mt-6">
+                        <p class="text-sm font-bold text-slate-900 dark:text-white mb-1">No se encontraron plantillas</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Prueba con otra palabra o limpia los filtros activos.</p>
+                        <button onclick="resetAllFilters()"
+                                class="px-4 py-2 rounded-xl bg-claro-600 hover:bg-claro-700 text-white font-bold text-xs transition">
+                            Ver todas las plantillas
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Si está en "Todas" sin búsqueda activa, agrupar limpiamente por fase del proceso
+            const shouldGroupByPhase = state.activePhase === "Todas" && state.searchTerm.trim() === "" && !state.onlyFavorites;
+
+            if (shouldGroupByPhase) {
+                const phaseOrder = ["Bienvenida", "Verificación Inicial", "Validación de Identidad", "Otros"];
+                const phaseLabels = {
+                    "Bienvenida": "Fase 1 · Bienvenida",
+                    "Verificación Inicial": "Fase 2 · Verificación Inicial",
+                    "Validación de Identidad": "Fase 3 · Validación de Identidad",
+                    "Otros": "Fase 4 · Otros y Cierres"
+                };
+
+                container.innerHTML = phaseOrder.map(phaseName => {
+                    const items = filtered.filter(t => t.phase === phaseName);
+                    if (items.length === 0) return '';
+                    return `
+                        <section class="space-y-3.5">
+                            <div class="flex items-center gap-3">
+                                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">
+                                    ${phaseLabels[phaseName]}
+                                </h2>
+                                <div class="h-px flex-1 bg-slate-200/80 dark:bg-slate-800"></div>
+                                <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">${items.length}</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                                ${items.map(buildCardHTML).join('')}
+                            </div>
+                        </section>
+                    `;
+                }).join('');
+            } else {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        ${filtered.map(buildCardHTML).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function getAccentBarColor(branch) {
+            if (branch === 'SI') return 'bg-emerald-500';
+            if (branch === 'NO') return 'bg-orange-500';
+            return 'bg-slate-300 dark:bg-slate-700';
+        }
+
+        function getBranchPillClass(branch) {
+            if (branch === 'SI') return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+            if (branch === 'NO') return 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300';
+            return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+        }
+
+        function buildCardHTML(t) {
+            const isFav = state.favorites.includes(t.id);
+            const isSent = state.sentInCurrentChat.has(t.id);
+            const hasQuick = Array.isArray(t.quickPhrases) && t.quickPhrases.length > 0;
+
+            const quickPhrasesHtml = hasQuick ? `
+                <div class="space-y-1.5 pt-1">
+                    ${t.quickPhrases.map((phrase, idx) => `
+                        <button type="button"
+                                onclick="copyCustomPhrase(${t.id}, ${idx})"
+                                class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-claro-50 dark:bg-slate-800/70 dark:hover:bg-claro-950/40 border border-slate-200/80 dark:border-slate-700 hover:border-claro-300 text-xs text-slate-700 dark:text-slate-200 flex items-center justify-between gap-2 transition group">
+                            <span class="leading-snug">"${escapeHtml(resolvePlainText(phrase))}"</span>
+                            <span class="shrink-0 text-[10px] font-bold text-claro-600 dark:text-claro-400 group-hover:underline">Copiar</span>
+                        </button>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            return `
+                <article class="relative bg-white dark:bg-slate-900 rounded-2xl border transition-all duration-200 flex flex-col overflow-hidden shadow-card hover:shadow-card-hover ${
+                    isSent
+                        ? 'border-whatsapp-500/70 dark:border-whatsapp-600/70'
+                        : 'border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                }">
+                    <!-- Indicador superior sutil por escenario (SÍ / NO / Neutral) -->
+                    <div class="h-1 w-full ${getAccentBarColor(t.branch)}"></div>
+
+                    <!-- Cabecera Minimalista -->
+                    <div class="px-4 pt-3.5 pb-2.5 flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                                <span class="text-[10px] font-extrabold text-slate-400 dark:text-slate-500 font-mono">#${t.step}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${getBranchPillClass(t.branch)}">
+                                    ${escapeHtml(t.branchLabel)}
+                                </span>
+                                ${isSent ? `
+                                    <button onclick="unmarkSent(${t.id})"
+                                            title="Clic para desmarcar como enviada"
+                                            class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-whatsapp-100 text-whatsapp-600 dark:bg-whatsapp-600/25 dark:text-whatsapp-500 hover:opacity-80 transition">
+                                        ✓ Enviada
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                                ${escapeHtml(t.title)}
+                            </h3>
+                        </div>
+
+                        <!-- Botón Fijar Favorita -->
+                        <button onclick="toggleFavorite(${t.id})"
+                                title="${isFav ? 'Quitar de fijadas' : 'Fijar plantilla'}"
+                                aria-label="Fijar plantilla"
+                                class="p-1.5 rounded-lg transition shrink-0 ${
+                                    isFav
+                                        ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30'
+                                        : 'text-slate-300 dark:text-slate-600 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                }">
+                            <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Cuerpo: Burbuja WhatsApp Limpia -->
+                    <div class="px-4 pb-4 flex-1 flex flex-col justify-between gap-3">
+                        <div class="space-y-2.5">
+                            <div class="rounded-2xl rounded-tl-sm p-3.5 bg-[#F2FBF5] dark:bg-whatsapp-darkBubble/45 border border-emerald-200/60 dark:border-emerald-800/50 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100 whitespace-pre-wrap break-words">${formatPreviewHtml(t.text)}</div>
+
+                            ${quickPhrasesHtml}
+                        </div>
+
+                        <!-- Pie: Micro-nota + Botón Copiar -->
+                        <div class="space-y-2 pt-1">
+                            ${t.hint ? `<p class="text-[11px] text-slate-400 dark:text-slate-500 leading-tight">${escapeHtml(t.hint)}</p>` : ''}
+                            <button id="copy-btn-${t.id}"
+                                    onclick="copySingleTemplate(${t.id})"
+                                    class="w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-[0.99] bg-claro-600 hover:bg-claro-700 text-white">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
+                                </svg>
+                                <span>${hasQuick ? 'Copiar bloque completo' : 'Copiar mensaje'}</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 6. COPIADO SEGURO AL PORTAPAPELES
+         * =====================================================================
+         */
+        function copyToClipboardSafe(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch {
+                return false;
+            }
+        }
+
+        function copySingleTemplate(id) {
+            const t = OFFICIAL_TEMPLATES.find(item => item.id === id);
+            if (!t) return;
+
+            const finalText = resolvePlainText(t.text);
+            if (!copyToClipboardSafe(finalText)) {
+                showToast('No se pudo copiar al portapapeles.', 'error');
+                return;
+            }
+
+            state.sentInCurrentChat.add(id);
+
+            // Aviso suave solo si faltaba reemplazar una variable presente en esta plantilla
+            if (t.text.includes('XXXX') && !state.agentName.trim()) {
+                showToast('Copiada · Recuerda ingresar tu nombre (XXXX).', 'warning');
+            } else if ((t.text.includes('XXX') || t.text.includes('[Nombre del Cliente]')) && !state.clientName.trim()) {
+                showToast('Copiada · Recuerda ingresar el nombre del cliente (XXX).', 'warning');
+            } else if (t.text.includes('(*)') && !state.reportReason.trim()) {
+                showToast('Copiada · Recuerda elegir Robo o Pérdida para (*).', 'warning');
+            } else {
+                showToast('Plantilla copiada y lista para pegar en WhatsApp.', 'success');
+            }
+
+            renderTemplates();
+
+            const btn = document.getElementById(`copy-btn-${id}`);
+            if (btn) {
+                const original = btn.innerHTML;
+                btn.classList.remove('bg-claro-600', 'hover:bg-claro-700');
+                btn.classList.add('bg-whatsapp-600');
+                btn.innerHTML = '<span>✓ ¡Copiada!</span>';
+                setTimeout(() => {
+                    const current = document.getElementById(`copy-btn-${id}`);
+                    if (current) {
+                        current.classList.remove('bg-whatsapp-600');
+                        current.classList.add('bg-claro-600', 'hover:bg-claro-700');
+                        current.innerHTML = original;
+                    }
+                }, 1300);
+            }
+        }
+
+        function copyCustomPhrase(templateId, idx) {
+            const t = OFFICIAL_TEMPLATES.find(item => item.id === templateId);
+            if (!t || !Array.isArray(t.quickPhrases) || !t.quickPhrases[idx]) return;
+
+            const text = resolvePlainText(t.quickPhrases[idx]);
+            if (copyToClipboardSafe(text)) {
+                state.sentInCurrentChat.add(templateId);
+                renderTemplates();
+                showToast('Frase copiada al portapapeles.', 'success');
+            }
+        }
+
+        /**
+         * =====================================================================
+         * 7. UTILIDADES DE SESIÓN, BÚSQUEDA, MODAL Y TEMA
+         * =====================================================================
+         */
+        function handleSearch() {
+            const val = document.getElementById('search-input').value;
+            state.searchTerm = val;
+            document.getElementById('clear-search-btn').classList.toggle('hidden', val === '');
+            renderTemplates();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            state.searchTerm = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderTemplates();
+            input.focus();
+        }
+
+        function toggleFavorite(id) {
+            const idx = state.favorites.indexOf(id);
+            if (idx > -1) state.favorites.splice(idx, 1);
+            else state.favorites.push(id);
+            safeSet(STORAGE_KEYS.favorites, JSON.stringify(state.favorites));
+            renderTemplates();
+        }
+
+        function unmarkSent(id) {
+            state.sentInCurrentChat.delete(id);
+            renderTemplates();
+        }
+
+        function updateSentCounterUI() {
+            const pill = document.getElementById('sent-counter-pill');
+            const count = state.sentInCurrentChat.size;
+            pill.textContent = count;
+            pill.classList.toggle('hidden', count === 0);
+        }
+
+        function resetClientSession() {
+            state.sentInCurrentChat.clear();
+            state.clientName = "";
+            state.reportReason = "";
+            syncVariableInputsUI();
+            updateReasonButtonsUI();
+            renderTemplates();
+            showToast('Listo para un nuevo cliente. Tu nombre de asesor se mantiene.', 'info');
+        }
+
+        function resetAllFilters() {
+            state.activePhase = "Todas";
+            state.branchFilter = "ALL";
+            state.searchTerm = "";
+            state.onlyFavorites = false;
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderPhaseTabs();
+            updateFilterButtonsUI();
+            renderTemplates();
+        }
+
+        function toggleTheme() {
+            applyTheme(!state.isDarkMode, true);
+        }
+
+        function applyTheme(dark, persist) {
+            state.isDarkMode = dark;
+            document.documentElement.classList.toggle('dark', dark);
+            document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+            if (persist) safeSet(STORAGE_KEYS.theme, dark ? 'dark' : 'light');
+        }
+
+        function openGuideModal() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGuideModal() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: 'bg-slate-900 dark:bg-slate-800 text-white border-whatsapp-500/70',
+                warning: 'bg-amber-950 text-amber-100 border-amber-500/70',
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border-sky-500/70',
+                error: 'bg-claro-900 text-white border-claro-500'
+            };
+
+            const icons = {
+                success: '✓',
+                warning: '!',
+                info: 'i',
+                error: '×'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border shadow-xl text-xs font-semibold animate-toast transition-opacity duration-200 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<span class="font-black">${icons[type] || 'i'}</span><span class="leading-snug">${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 220);
+            }, 2600);
+        }
+
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+                const typing = tag === 'input' || tag === 'textarea';
+
+                if (e.key === '/' && !typing) {
+                    e.preventDefault();
+                    document.getElementById('search-input').focus();
+                } else if (e.key === 'Escape') {
+                    closeGuideModal();
+                    if (document.activeElement === document.getElementById('search-input') && state.searchTerm) {
+                        clearSearch();
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
